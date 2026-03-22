@@ -1,0 +1,108 @@
+/* Import Premium Fonts (Same as before) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Lora:italic,wght@0,400;1,400&display=swap');
+
+/* =========================================
+   Global Variables (Same as before)
+   ========================================= */
+:root {
+    --polished-beige: #efede5;   /* Refined warm beige */
+    --steel-navy: #5d83b3;       /* Professional Lightened Navy Accent */
+    --text-main: #1e272e;        /* Deep charcoal for readability */
+    --white-glass: rgba(255, 255, 255, 0.4);
+}
+
+/* Base Styles (Same as before) */
+body {
+    background-color: var(--polished-beige);
+    margin: 0;
+    padding: 0;
+    font-family: 'Lora', serif; /* Lora font per screenshot */
+    color: var(--text-main);
+}
+
+/* Navigation (Same as before) */
+nav {
+    background-color: rgba(26, 26, 26, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    font-family: 'Montserrat', sans-serif; /* Montserrat font per screenshot */
+    color: white;
+    text-decoration: none;
+    margin: 0 25px;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   NEW HEADER CODE (Flexbox and Image Style)
+   ========================================= */
+/* Module 5.2 Flexbox to place text and image side-by-side */
+.main-header {
+    display: flex;
+    justify-content: space-between; /* Pushes text left, image right */
+    align-items: center; /* Vertically aligns text and image */
+    padding-bottom: 20px;
+}
+
+/* Module 4.7 & 4.9: Premium Image Styling */
+ .profile-img {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    
+    /* 1. This ensures the image fills the circle without stretching */
+    object-fit: cover; 
+    
+    /* 2. Adjust this to find your face! */
+    /* Try 'top', 'bottom', or percentages like 'center 20%' */
+    object-position: center top; 
+    
+    border: 3px solid var(--steel-navy);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+} 
+
+/* Adjusted Header Text styles to fit side-by-side layout */
+.header-text h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 3.5rem; /* Slightly reduced font size to fit beside image */
+    margin: 0 0 10px 0;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+
+/* --- The Rest of your CSS (Skill Boxes, Layout, etc.) stays the same --- */
+.resume-layout {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 80px;
+    background-color: var(--polished-beige);
+    border-left: 12px solid var(--steel-navy); 
+    min-height: 100vh;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.skill-box {
+    background: var(--white-glass);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+.skill-box:hover {
+    background: white;
+    transform: translateY(-8px);
+}
